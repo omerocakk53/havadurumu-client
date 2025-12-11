@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* 1. Gökyüzü / Bulut Hareketi */
+@keyframes cloudsMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.weather-bg {
+  /* Harika bir gökyüzü gradyanı */
+  background: linear-gradient(
+    45deg,
+    #99C2FF,
+    #0066FF,
+    #003D99,
+    #001433
+  );
+  background-size: 400% 400%;
+  animation: cloudsMove 15s ease infinite; /* Arka plan yavaşça akar */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Üzerine hafif bir doku (Noise) ekleyelim ki çok düz durmasın */
+.weather-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.4) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+/* 2. Aşağıdan Yukarı Süzülme (Harita için) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-map-enter {
+  animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* 3. Soldan Sağa Kayma (Popup için) */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-popup-enter {
+  animation: slideInLeft 0.5s ease-out forwards;
+}
+
+/* 4. Sıralı Giriş (Staggered) - İçerikler için */
+.stagger-item {
+  opacity: 0; /* Başlangıçta görünmez */
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Gecikmeler */
+.delay-100 {
+  animation-delay: 0.1s;
+}
+.delay-200 {
+  animation-delay: 0.2s;
+}
+.delay-300 {
+  animation-delay: 0.3s;
+}
